@@ -486,32 +486,32 @@ GROUPS = {
     ],
 
     "heatpump": [
-        g("residential-hot-water", "Residential Hot Water", models=[
+        g("residential-hot-water", "Residential Hot Water", intro="Compare configurations for domestic hot-water projects. Confirm tank capacity, power supply and installation requirements for each model.", models=[
             m("heatpumps", match=lambda model, e: e.get("book") == "hotwater" and ("split" in e["type"] or "monobloc" in e["type"].lower() or "All-in-one" in e["type"])),
             m("catalog", keys=["domestic-all-in-one"]),
         ]),
-        g("residential-heating", "Residential Heating & Cooling Monoblocs", models=[
+        g("residential-heating", "Residential Heating & Cooling Monoblocs", intro="Explore monobloc options for home heating and cooling. Check capacity, refrigerant and operating conditions against your project.", models=[
             m("heatpumps", match=lambda model, e: model.startswith("R290-") or model.endswith("PEN5") or "VRZY" in model or "VBL2ZY" in model or "VPFFS" in model),
             m("catalog", keys=["r290-ultimate","r32-elite"]),
         ]),
-        g("evi-cold-climate", "EVI Cold-Climate Systems", models=[
+        g("evi-cold-climate", "EVI Cold-Climate Systems", intro="Review options for colder climates. Ask for model-specific performance data at your expected outdoor temperatures.", models=[
             m("heatpumps", match=lambda model, e: "HVC" in model or "DC-F" in model or ("DCZ1" in model and "EVI" in e["type"]) or model.startswith("RS-400DCZ1V") or "WCBZ" in model or ("BL2NS" in model) or ("B2NS" in model) or ("R2NS" in model)),
         ]),
-        g("commercial-hot-water", "Commercial Hot Water", models=[
+        g("commercial-hot-water", "Commercial Hot Water", intro="Compare hot-water options for commercial projects. Share your demand, water temperature and installation conditions for a shortlist.", models=[
             m("heatpumps", match=lambda model, e: "DCB" in model or ("DKC" in model or "GD" in model and e["book"] == "ruixing-c") or "UltraHeat" in e["type"] or "BU/" in model or ("DCZ1H" in model and "large" in e["type"]) or "GBCN" in model or "SWC" in model),
             m("catalog", keys=["r290-ultraheat"]),
         ]),
-        g("high-temp", "High-Temperature (80C)", models=[
+        g("high-temp", "High-Temperature (80C)", intro="Consider high-temperature applications and confirm the achievable water temperature and operating conditions for each model.", models=[
             m("heatpumps", match=lambda model, e: "HTC" in model or "GBCN" in model),
         ]),
-        g("pool-spa", "Pool & SPA Heat Pumps", models=[
+        g("pool-spa", "Pool & SPA Heat Pumps", intro="Explore pool and spa heating options. Provide pool size, climate and target temperature when requesting a quotation.", models=[
             m("heatpumps", match=lambda model, e: "CD-Na" in model or "F0" in model and "SPA" in e["type"] or "BCB" in model or "GZ1H" in model or "GCZ1H" in model or "JPCX" in model or "PDYT" in model),
             m("catalog", keys=["herring-inverter-pool"]),
         ]),
-        g("commercial-heating", "Commercial Heating & Cooling", models=[
+        g("commercial-heating", "Commercial Heating & Cooling", intro="Compare options for commercial heating and cooling projects. Confirm capacity, power supply and operating conditions by model.", models=[
             m("heatpumps", match=lambda model, e: "RZ1" in model or "VB2Z" in model or "VREP" in model or "RELP" in model),
         ]),
-        g("tanks", "Buffer & Water Tanks", models=[
+        g("tanks", "Buffer & Water Tanks", intro="Review tank options for a heating or hot-water system. Confirm volume, connections and compatibility with your equipment.", models=[
             m("heatpumps", match=lambda model, e: "L-B" in model and e["book"] == "hotwater"),
         ]),
     ],
