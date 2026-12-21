@@ -118,6 +118,26 @@ def build(source, entry):
         ]
         qc = "Checks cover profile and glazing bead assembly, hardware operation, water and air-seal details against the approved sample, and packing lists per opening."
         oem = "Custom colours (powder coating / anodizing), glass and hardware packages are confirmed per project quantity."
+        if model == "PC110":
+            overview = (
+                "PC110 is a thermal-break casement window system with a sub-frame. "
+                "The supplier catalogue (p. 7) lists a 110 mm outer-frame width, "
+                "2.0 mm 6063-T5 profile, 5+20A+5 glazing and CMECH hardware. These "
+                "are supplier claims, not project test results. Send your opening "
+                "schedule and target market to confirm the configuration before quotation."
+            )
+            benefits = [
+                ("A defined comparison baseline", "Use the catalogue's 110 mm outer-frame width, 2.0 mm 6063-T5 profile and 5+20A+5 glazing to compare like-for-like quotations. Confirm the section drawing and material specification for your project."),
+                ("Project fit to verify", "Match the sub-frame connection, opening sizes, glazing, hardware and required air, water, wind and thermal performance to the project drawings. Request applicable reports rather than assuming a rating."),
+                ("Evidence before approval", "Ask for the exact section drawing, hardware schedule, sample terms, relevant test documents and an itemised quotation before approving a supplier or placing an order."),
+            ]
+            qc = ("For an agreed order, define checks against approved drawings and a sample: "
+                  "profile dimensions, glazing build-up, hardware operation, seals, "
+                  "sub-frame connection and packing by opening. Agree the inspection scope "
+                  "and evidence before production.")
+            oem = ("Finish, glazing, hardware and packing options require supplier confirmation "
+                   "for the project. Send drawings or an opening schedule, quantity and destination "
+                   "so the available configuration and quotation scope can be checked.")
     elif source == "sanitary":
         overview = (
             f"{model} is a {etype.lower()} recorded in the {label}. " +
@@ -285,6 +305,19 @@ def build(source, entry):
     if spec and spec.lower() not in (etype.lower(), ""): spec_rows.append(("Configuration", spec))
     if source == "door-closers": spec_rows.append(("Evidence status", "Supplier-catalogue claim; supporting cycle-test and component files not reviewed"))
     if page: spec_rows.append(("Catalogue page", f"p.{page}"))
+    if source == "doors-windows" and model == "PC110":
+        spec_rows = [
+            ("Model / series", model),
+            ("Catalogue source", label),
+            ("Type", "Thermal-break casement window system with sub-frame"),
+            ("Outer-frame width (catalogue)", "110 mm"),
+            ("Profile alloy (catalogue)", "6063-T5; mill evidence to request"),
+            ("Profile thickness (catalogue)", "2.0 mm"),
+            ("Glazing build-up (catalogue)", "5+20A+5"),
+            ("Hardware (catalogue claim)", "CMECH; exact set to confirm"),
+            ("Performance documents", "Request reports applicable to the agreed project configuration"),
+            ("Catalogue page", "p.7"),
+        ]
 
     seo_title = f"{model} {etype} Sourcing | Taotao Sourcing" if etype else f"{model} Sourcing | Taotao Sourcing"
     seo_title = seo_title[:70]
@@ -294,6 +327,10 @@ def build(source, entry):
         seo_title = f"{title} | Taotao Sourcing"
         meta_desc = (f"{title} from the reviewed supplier catalogue. "
                      "Request model-specific specifications, samples and a quotation.")
+        if model == "PC110":
+            meta_desc = ("PC110 casement window with sub-frame: 110 mm outer frame, 2.0 mm "
+                         "6063-T5 profile and 5+20A+5 glazing per supplier catalogue. "
+                         "Request drawings and quote.")
     return {"title": title, "seo_title": seo_title, "meta_desc": meta_desc,
             "overview": overview, "benefits": benefits, "spec_rows": spec_rows,
             "qc": qc, "oem": oem}
