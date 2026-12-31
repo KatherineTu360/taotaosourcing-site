@@ -112,7 +112,17 @@ import('./b2b-client.mjs?v=20261123-inquiry').then(async ({mountTracking,mountCo
   if(productContext&&(context.product||context.model)){productContext.textContent='Inquiry about: '+[context.product,context.model].filter((value,index,list)=>value&&list.indexOf(value)===index).join(' · ')+'. You can edit this in the optional details.';productContext.hidden=false;}
   const endpoint=location.hostname==='localhost'||location.hostname==='127.0.0.1'?'http://localhost:4178/api/inquiries':'https://www.taotaotrading.com/api/inquiries';
   let busy=false,challenge={token:()=>'',reset:()=>{}};
-  try{const response=await fetch(endpoint+'/config',{credentials:'omit'});const config=await response.json();if(config.enabled)challenge=await mountChallenge(config,document.getElementById('inquiryChallenge'));button.disabled=!config.enabled;status.textContent=config.enabled?(config.test_mode?'TEST environment — no production conversion uploads.':''):'Online inquiry receipt is not enabled yet. Use the direct contact links.';}catch{button.disabled=true;status.textContent='Online form could not load. Please reload or use the direct contact links below.';}
+  let config=null;
+  for(let attempt=0;attempt<3&&!config;attempt++){
+    try{const response=await fetch(endpoint+'/config',{credentials:'omit',cache:'no-store'});if(response.ok)config=await response.json();}
+    catch{}
+    if(!config&&attempt<2)await new Promise(resolve=>setTimeout(resolve,1200*(attempt+1)));
+  }
+  if(config){
+    try{if(config.enabled)challenge=await mountChallenge(config,document.getElementById('inquiryChallenge'));}catch{}
+    button.disabled=!config.enabled;
+    status.textContent=config.enabled?(config.test_mode?'TEST environment — no production conversion uploads.':''):'Online inquiry receipt is not enabled yet. Use the direct contact links.';
+  }else{button.disabled=true;status.textContent='Online form could not load. Please reload or use the direct contact links below.';}
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(busy)return;busy=true;button.disabled=true;button.textContent='Sending…';status.textContent='Sending your sourcing request…';
     const fields=Object.fromEntries(new FormData(form));
